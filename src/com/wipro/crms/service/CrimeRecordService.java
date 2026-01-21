@@ -15,8 +15,6 @@ public class CrimeRecordService {
         this.updates = updates;
     }
 
-    // ADJUSTMENT 1: The PDF table does NOT show "throws" for this method 
-    // We should handle validation but match the signature in the image.
     public void addCrimeCase(CrimeCase crime) {
         if (crime.getDescription() != null && !crime.getDescription().trim().isEmpty()) {
             String status = crime.getStatus();
@@ -32,14 +30,14 @@ public class CrimeRecordService {
                 return c;
             }
         }
-        throw new CaseNotFoundException("Case not found: " + caseId);
+        throw new CaseNotFoundException();
     }
 
     public void addSuspectToCase(String caseId, Suspect suspect) throws CaseNotFoundException, InvalidCrimeOperationException {
         findCrimeCase(caseId); 
         for (Suspect s : suspects) {
             if (s.getSuspectId().equals(suspect.getSuspectId())) {
-                throw new InvalidCrimeOperationException("Duplicate suspect detected!");
+                throw new InvalidCrimeOperationException();
             }
         }
         suspects.add(suspect);
@@ -54,7 +52,7 @@ public class CrimeRecordService {
         else if (current.equals("UNDER INVESTIGATION") && newStatus.equals("CLOSED")) isValidFlow = true;
         
         if (!isValidFlow) {
-            throw new InvalidCrimeOperationException("Invalid status flow.");
+            throw new InvalidCrimeOperationException();
         }
         c.setStatus(newStatus);
     }
@@ -62,14 +60,13 @@ public class CrimeRecordService {
     public void addInvestigationUpdate(InvestigationUpdate update) throws CaseNotFoundException, InvalidCrimeOperationException {
         findCrimeCase(update.getCaseId());
         if (update.getDescription() == null || update.getDescription().trim().isEmpty()) {
-            throw new InvalidCrimeOperationException("Informative description required.");
+            throw new InvalidCrimeOperationException();
         }
         updates.add(update);
     }
 
     public ArrayList<Suspect> getCaseSuspects(String caseId) throws CaseNotFoundException {
         findCrimeCase(caseId);
-        // Returns suspects associated with given case 
         return this.suspects; 
     }
 
@@ -84,7 +81,6 @@ public class CrimeRecordService {
         return caseSpecificUpdates;
     }
 
-    // ADJUSTMENT 2: Ensure the summary includes all required elements 
     public String generateCaseSummary(String caseId) {
         try {
             CrimeCase c = findCrimeCase(caseId);

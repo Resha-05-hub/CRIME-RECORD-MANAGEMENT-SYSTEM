@@ -18,11 +18,9 @@ public class Main {
         CrimeRecordService service = new CrimeRecordService(cases, suspects, updates);
 
         try {
-            // Add suspect
             Suspect s2 = new Suspect("S002", "Manoj Singh", "Known pickpocket in the area");
             service.addSuspectToCase("C001", s2);
 
-            // Add update
             InvestigationUpdate upd1 = new InvestigationUpdate(
                 "U001", 
                 "C001", 
@@ -31,10 +29,8 @@ public class Main {
             );
             service.addInvestigationUpdate(upd1);
 
-            // Change status
             service.updateCaseStatus("C001", "UNDER INVESTIGATION");
 
-            // Summaries
             System.out.println("--- Case Suspects ---");
             for (Suspect s : service.getCaseSuspects("C001")) {
                 System.out.println(s.getName());
